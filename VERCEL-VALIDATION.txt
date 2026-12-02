@@ -1,0 +1,24 @@
+HiMRI 2.4 Vercel package validation
+
+Passed:
+- JavaScript syntax checks across project .js files.
+- 15/15 automated tests, including DICOM, MRI metrics, report extraction, technical assessment,
+  stateless session integrity, OAuth state signing, and Vercel configuration assertions.
+- Root ZIP layout checked for package.json, vercel.json, root Express entry, source, tests,
+  and generated-secret build hook.
+- Generated deployment secret intentionally excluded from the source archive; Vercel's
+  npm run build lifecycle generates it during each deployment.
+
+Not verified in this environment:
+- Vite production build: npm install timed out before dependencies could be installed.
+- Actual Vercel deployment: not run because no Vercel account/project authorization was provided.
+
+Expected Vercel flow:
+- Vercel Drop imports the source ZIP, installs package dependencies, executes
+  `npm run build`, builds the Vite website to /public, detects the root Express app,
+  and publishes a public deployment URL.
+
+Operational caveats:
+- Without MONGODB_URI, saved analysis and contact entries are temporary in-memory data.
+- Name-only sign-in is demo identity, not production user authentication.
+- The MRI calculated impression is technical pixel analysis, not a clinical disease diagnosis.

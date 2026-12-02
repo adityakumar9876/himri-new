@@ -1,0 +1,34 @@
+HiMRI 2.4 — VERCEL-READY FULL WEBSITE
+
+EASIEST PUBLIC DEPLOYMENT (NO GIT OR CLI)
+1. Open https://vercel.com/drop and sign in to your Vercel account.
+2. Drag this ZIP file onto the Vercel Drop page.
+3. Select Deploy. Vercel builds the frontend and deploys the Express API automatically.
+4. When deployment finishes, Vercel shows your public HTTPS website URL.
+
+No manual framework preset, build/output setting, environment variable, GitHub repo, or terminal command is required for the first demo deployment.
+
+WHAT'S INCLUDED
+- Full original HiMRI React website and styling
+- MRI image analysis engine and calculated technical impression
+- Radiology report text analysis
+- Express API adapted for Vercel's serverless runtime
+- Signed, stateless demo sessions that work across function instances
+- Vercel configuration and automated build setup
+- Existing regression tests plus serverless-session tests
+
+OPTIONAL LATER
+- MongoDB persistence: set MONGODB_URI in Vercel Project Settings -> Environment Variables, then redeploy.
+- Google OAuth: set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and the registered GOOGLE_REDIRECT_URI.
+- HIMRI_PROFESSIONALS: optional JSON list of professional contacts.
+
+IMPORTANT LIMITS
+Without MongoDB, server-side saved records are temporary in-memory data and can disappear on cold starts or scale-out. Direct name sign-in is demo identity only, not production account security. Do not upload patient-identifiable or protected health information. The MRI calculated impression is technical pixel analysis, not a clinical disease diagnosis.
+
+LOCAL DEVELOPMENT
+npm install
+npm run dev
+Open http://localhost:5177
+
+TESTS
+npm test

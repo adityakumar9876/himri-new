@@ -1,0 +1,16 @@
+HiMRI 2.4 — VERCEL DROP DEPLOY
+
+1. Open https://vercel.com/drop and sign in.
+2. Drag HiMRI-2.4-Vercel-Drop.zip onto the page.
+3. Select Deploy.
+4. After Vercel finishes building, open the public HTTPS URL shown by Vercel.
+
+The archive is rooted correctly (package.json and index.js are at the ZIP root).
+Vercel is configured to run `npm run build`. The prebuild hook generates a private
+per-deployment session-signing key; Vite writes the finished frontend to /public,
+which Vercel serves as static CDN assets. The root Express export handles /api/*.
+
+No environment variables are required for the first demo deployment.
+Google OAuth is disabled unless configured. Without MONGODB_URI, analysis/contact
+records use temporary in-memory storage and may disappear between serverless instances.
+Do not upload patient-identifiable or protected health information.
